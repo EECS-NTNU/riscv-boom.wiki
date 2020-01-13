@@ -29,14 +29,15 @@ busy table:
 - bypass seems to enable marking newly allocated registers as busy
 
 TODO: 
-[ ] extract busytable from rename to separate stage
-[ ] find out what busy table bypass does
-[ ] email boom mailing list about broken visualisation
-[ ] investigate scoreboard commit mentioned by LSC instead of ROB
-[ ] dual issue?
-[ ] branch masking details - i.e. is it necessary to track in A/B-queue
-[ ] dispatch:
-    [ ] busy at head
-    [ ] select issue queue
-    [ ] select correct dispatcher for load
-    [ ] A/B mem bit
+*[x] find out what busy table bypass does
+    * allows phyiscal registers to be set busy and correctly looked up in the same cycle -disabled by default and unnecessary for LSC
+*[x] branch masking details - i.e. is it necessary to track in A/B-queue
+*[ ] email boom mailing list about broken visualisation
+*[ ] investigate scoreboard commit mentioned by LSC instead of ROB
+*[ ] dual issue?
+*[ ] extract busytable from rename to separate stage
+*[ ] dispatch:
+    *[ ] busy at head
+    *[ ] select issue queue
+    *[ ] select correct dispatcher for load
+    *[ ] A/B mem bit
