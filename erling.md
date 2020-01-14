@@ -1,6 +1,54 @@
 ## Todo
-[ ] Slice Queue \
-[ ] 
+[x] Slice Queue \
+[ ] Store-splitting \
+[ ] Remove MemAddrCalc and use generic ALU for that \
+
+
+## Store splitting
+- uopSTD goes on the A-q. Basically is just waiting for rs2
+- uopSTA goes on the B-q. This is waiting for rs1 and then do rs1+imm
+- MEM unit does uopSTA and uopSTD in same cycle together. Could make sense to still keep it like that.
+- Basically: uopSTA and uopSTD must have some sort of dependency on each other, and when they are both ready
+fire them off to the MEM unit
+- So A-Q and B-Q are both connected to the MEM. But A-Q is
+
+This breaks the design which is based off having each IQ to its own EU.
+
+### Alt 1 Shared MEM
+- Rewrite Issue logic such that 2 IQ can issue to same FU (namely the MEM)
+
+### Alt 2 LSU-Req-Module
+- Send Addr Calc to MEM
+- Send Data to Req-Module (for a CC delay (if the addr calc always takes 1 CC))
+- Combine the 2 and send to LSU
+
+We make a LsuReqUnit that combines store addresses and load addresses to a mem request.
+It stores the STD for 1 CC while the address is calculated in the MEM
+
+1. Make the dependency between the 2 Qs
+    - Add a signal store_ready for both queues 
+    - Both Queues only let a uopSTA or uopSTD issue when the other also has it?
+    - Need to mess with the Issue Unit so that it routes out the store_ready signal from the first issue slot or something
+    - This is a bit to hardcoded. Can it be made more general? 
+    
+2. Make sure that uopSTA only uses rs1 and uopSTD uses rs2    
+3. Make a Dummy FU for the StoreDataBypass
+4. Make a LsuReqUnit
+    * in: STD, STA, LDA
+    * out: lsu request
+    * delays STD one CC
+
+
+
+
+## Update of Issue and Execute
+Currently: require IQ_INT = 1 and IQ_MEM = 1
+Proposal: Removing IQ_MEM altogether and just have IQ_INTs as many as you wish
+Do we want our own Issue Unit? With our own Issue Queues? 
+
+POssible solution: 
+- Remove IQ_MEM 
+
 
 ## Slice Queue
 - Uses DecoupledIO and ValidIO
