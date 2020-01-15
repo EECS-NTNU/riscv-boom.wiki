@@ -4,17 +4,11 @@ that are split into Active, Future and Completed tasks.
 
 ## Active Tasks
 
-### Task: Get MVP
-* Owner: E&D  
-* Description: Get a functional minimal un-optimized version of LSC running
-* Deadline: W2
-
 ### Task: Scheduling
 * Owner: E
 * Info: Finish a scheduling tool for our project
 * Deadline: W2
 
-## Future Tasks
 
 ### Task: First iteration IBDA
 * Owner: D
@@ -23,17 +17,54 @@ that are split into Active, Future and Completed tasks.
     * Design: W3
     * Impl: ?
 
+### Task: Report planning
+* Owner: E
+* Info: make a report mockup and do some planning on what papers to read
+* Deadline: W2
+
+### Task: Hazards
+* Owner: E
+* Info: Look into hazards now that we queue insts in the Dispatcher
+* Deadline: W2
+
+## Future Tasks
+
+### Task: LSU
+* Owner: ?
+* Info: How can the LSU be simplified to the LSC
+* Deadline: ?
+
+### Task: ROB
+* Owner: ?
+* Info: How can the ROB be simplified for the LSC
+* Deadline: ?
+
+### Task: FireSim
+* Owner: ?
+* Info: S
+* Deadline: ?
+
+### Task: Hammer/Synthesis
+* Owner: ?
+* Info: S
+* Deadline: ?
+
+### Task: Benchmarking
+* Owner: ?
+* Info: S
+* Deadline: ?
+
+
+
+## Completed Tasks
 ### Task: Split stores
 * Owner: E
 * Info: Split stores to both queues.
 * Deadline:
     * Design: W2
     * Impl: W3
-
-### Task: Report planning
-* Owner: ?
-* Info: make a report mockup and do some planning on what papers to read
-* Deadline: ?
-
-
-## Completed Tasks
+    
+### Task: Get MVP
+* Owner: E&D  
+* Description: Get a functional minimal un-optimized version of LSC running
+* Deadline: W2
