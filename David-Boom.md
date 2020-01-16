@@ -64,9 +64,9 @@ TODO:
     * [x] select correct dispatcher for load
     * [x] A/B mem bit
 * [x] email boom mailing list about broken visualisation
-* [ ] check if it is possible to use only some of the ren_uops
-* [ ] a/b in pipeview
 * [ ] float
+* [ ] a/b in pipeview - why is wrap around white?
 * [ ] IBDA
+* [ ] check if it is possible to use only some of the ren_uops
 * [ ] investigate scoreboard commit mentioned by LSC instead of ROB
 * [ ] dual issue?
