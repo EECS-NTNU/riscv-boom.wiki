@@ -4,8 +4,8 @@ $RISCV/bin/riscv64-unknown-elf-objdump -d test.elf > test.od
 make -j6 run-binary-debug BINARY=test.elf CONFIG=SliceBoomConfig
 
 
-$RISCV/bin/riscv64-unknown-elf-gcc -nostdlib -nostartfiles -static -T link.ld bootloader.S -o bootloader.elf
-$RISCV/bin/riscv64-unknown-elf-objdump -d bootloader.elf > bootloader.od
+$RISCV/bin/riscv64-unknown-elf-gcc -nostdlib -nostartfiles -static -T link.ld ibda.S -o ibda.elf
+$RISCV/bin/riscv64-unknown-elf-objdump -d ibda.elf > ibda.od
 
 make -j6 CONFIG=SliceBoomConfig run-fast debug
 
@@ -27,6 +27,9 @@ less -r pipeview.out
 cd git/chipyard
 source env.sh
 cd sims/verilator
+
+test: // needs folder intact?
+make -j6 run-fast CONFIG=SliceBoomConfig
 
 notes:
 CtrlSigs.inst_unique/MicroOp.is_unique signals csr & amo etc. - only instruction in pipeline
@@ -64,9 +67,25 @@ TODO:
     * [x] select correct dispatcher for load
     * [x] A/B mem bit
 * [x] email boom mailing list about broken visualisation
-* [ ] float
-* [ ] a/b in pipeview - why is wrap around white?
+* [x] float
 * [ ] IBDA
+    * flush/branch misspredict handling
+        * track only commits?
+            * makes buildup a bit slower but no need for flush/branch
+    * instruction slice table(IST) 
+        * associative tag array? m entry n way
+    * register dependency table(RDT).
+        * 32*48 bit table?
+    * tradeoff: smaller IST (could be wrong)
+    * figure out good way to get pc
+* [ ] a/b in pipeview - why is wrap around white?
 * [ ] check if it is possible to use only some of the ren_uops
 * [ ] investigate scoreboard commit mentioned by LSC instead of ROB
-* [ ] dual issue?
+* [ ] dual issue for a/b queue?
+    * should be possible by changing the issue unit+dispatch
+* [ ] a/b queue bypass?
+* [ ] ask magnus to enable issues on boom + add to chipyard
+* [ ] reduce fetch queue?
+* [ ] LSC spectre 
+    * demo vuln?
+* [ ] look into branch prediction
