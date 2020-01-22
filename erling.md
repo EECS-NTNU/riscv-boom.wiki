@@ -1,7 +1,171 @@
 ## Todo
 [x] Slice Queue \
-[ ] Store-splitting \
-[ ] Remove MemAddrCalc and use generic ALU for that \
+[x] Store-splitting \
+[x] Hazards? \
+[x] Git strategy \
+[ ] AMO research \
+    [x] RISC-V ISA \
+    [ ] BOOM AMO exeuction \
+[ ] Branch Prediction
+[ ] LSU re-design \
+[ ] Spectre research \
+
+
+## Benchmarking the LSC with various parameters:
+
+### Params
+- The various sizes of the GShare and the Tage will affect the performance
+- A/B-Q
+
+### What should we compare it with?
+- LargeBoomConfig?
+    - Maybe talk more about 2-wide or 4-wide
+    
+
+
+
+
+## Branch Prediction
+- SmallBoomConfig has really poor branch prediction
+- NLP-predictor is basically a BTB with 2-bit counter for conditional branches. 
+- jmps and returns are treated separately
+- Could using the Rocket front end be worth it?
+
+Test:
+SmallBoomConfig
+MediumBoomConfig
+LargeBoomConfig
+
+on loop.x and Dhrystone
+Also try removing Backing predictor. I.e. only simple NLP
+
+Note:
+SmallBoomConfig and SliceBoomConfig perform equally bad on ibda.riscv,
+LargeBoomConfig seems to avoid most of the branch misses
+
+Differences betwwen Large and Small in terms of BP:
+large:
+btb = BoomBTBParameters(btbsa=true, densebtb=false, nSets=512, nWays=4, nRAS=16, tagSz=20),
+gshare = Some(GShareParameters(historyLength=23, numSets=4096)),
+
+Small:
+btb = BoomBTBParameters(btbsa=true, densebtb=false, nSets=64, nWays=2,
+                              nRAS=8, tagSz=20, bypassCalls=false, rasCheckForEmpty=false),
+gshare = Some(GShareParameters(historyLength=11, numSets=2048)),
+
+When it comes to running your example. ibda.S
+SmallBoomConfig Branch Predictor really sucks, as you know
+SmallBoomConfig WITH BP from LargeBoomConfig predicts correctly
+SmallBoomConfig with ONLY NLP predicts correctly
+However when it comes to dhrystone.riscv
+LargeBoomConfig= 4781 Dhrystone/sec
+SmallBoomConfig= 1922
+SmallBoomConfig WITH Large BP = 2288
+SmallBoomConfig NLP = 1428
+
+## Load Store Unit
+
+### Out-of-order LSU:
+- Stores and Loads are allocated to the LSU in-order
+- Load addresses arrive random out-of-order
+- Store address + Store Data arrive not necessarily at the same time
+- Loads MUST search the LAQ to check if there are other older loads and in that case cancel.
+- Stores are ONLY fired in-order, wait for signal from the ROB
+- fences and so on has implications that loads only fire in-order
+
+### LSC LSU
+- Stores and Loads could be allocated at rename (in-order)
+- LDA and STA always arrive IN-ORDER wrt each other 
+- STD possibly arrives out-of-order wrt to LDA and STA.
+    - STD in-order wrt itself
+    - = No need of allocation at rename stage?
+    
+### BOOM LSU
+- LAQ
+    - addr
+    - addr_is_virtual
+    - addr_is_uncacheable (wait until head of ROB, hm?)
+    - executed (sent to mem)
+    - executed_ignore (ignore next resp from mem, why?)
+    - succeeded (load sent data back to core)
+    - order_fail
+    - observed
+    - st_dep_mask (store dependency mask. Older stores than us)
+    - youngest_stq_idx (the store we received store-load forward from)
+- STQ
+    - addr
+    - addr_is_virtual
+    - data
+    - committed
+    - succeeded
+
+- IO
+    - ptw page-table-walker
+    - LSUCoreIO
+        - exe (req from MemAddrCalc, memWidth=
+        - dis_uops (from dispatch stage, in-order)
+        - fp_stdata which is ExeUnitResp
+
+
+## Spectre
+Q: Is LSC suceptible to Spectre-like attacks?
+1. Speculatively load secret into RF
+    - Branch Prediction priming
+        - We need to prime the Branch Predictor to miss a bounds check
+        - Then we need load executed out-of-order
+        - Then we need side-channel forming to also be out-of-order
+
+## AMOs
+- Comes with the "A" standard extension for RISC-V ISA
+- Atomic read-modify-write memory for sync between RISC-V harts running in same mem space
+- Load-Reserve, Store/Conditional, atomic fetch-and-op memory insts.
+- RISC-V ISA has a relaxed memory model. FENCE impose ordering constraints
+- each AMO has 2 bits aq and rl to specify additional mem ordering constraints as viewed by other harts. 
+- aq: aquire access. no following mem op on this hart can be observed to take place BEFORE the aq
+- rl: release access. the rl cant be observed to take place BEFORE any earlier ops on this hart.
+- aq + rl = sequentially consistent op
+
+### LR/SC
+LR rs1(addr) rd(dest)
+SC rs1(addr) rs2(src) rd(dest)
+LR: 
+- loads word from rs1 and puts sign-extended value in rd.
+- registers a _reservation-set_ i.e. a set of bytes that contains the bytes in the addressed words- 
+
+SC:
+- Writes rs2 to rs1.
+- Succeeds only if reservation is still valid and reservation set contains the bytes being written. I.e. its unchanged?
+- Writes non-zero value to rd in case of failure
+
+LR/SC can implement compare-and-swap. 
+An harts reservation is invalidated when LR or SC is executed, meaning it can only hold one reservation at the time.
+
+### AMOs
+- Encoded m R format
+- Atomically load a data from addr=rs1, place value in rs, apply binary operator to loaded value + rs2 then store result back in rs1.
+
+
+## Hazards
+core.scala:553
+For each decode-width (usually 2):
+    - ren2_validoutput AND
+        - !rob_ready
+        - rename_stalls(w)
+        - LDQ_full(w) og dis_uses_ldq
+        - STQ_full(w) og dis_uses_stq
+        - !dispathcer ready
+        - wait for empty pipeline
+        - wait for rocc
+        - dis_prior_slot_unique (csr, amo etc)
+        - dis_rocc_alloc_stall(w)
+        - flush_ifu
+        
+ren2_valid. ren_stalls. dispatch.ready. flush: Unavoidable \
+rob_ready + ldq_full + stq_full = Should affect the dequeue of A/B Q. NOT accepting from rename
+empty, rocc, prior_unique. rocc_alloc = Think they need to stay here because they need to be in the in-order part
+of the pipeline
+
+Actually, no. ROB, LDQ, STQ etc should be added in-order, right? That should be in parallell with queueing in the Dispatcher
 
 
 ## Store splitting
