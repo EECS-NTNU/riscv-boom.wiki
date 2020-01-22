@@ -7,7 +7,6 @@ make -j6 run-binary-debug BINARY=test.elf CONFIG=SliceBoomConfig
 $RISCV/bin/riscv64-unknown-elf-gcc -nostdlib -nostartfiles -static -T link.ld ibda.S -o ibda.elf
 $RISCV/bin/riscv64-unknown-elf-objdump -d ibda.elf > ibda.od
 
-make -j6 CONFIG=SliceBoomConfig run-fast debug
 
 trace:
 make -j6 run-binary-debug BINARY=test.elf CONFIG=SliceBoomConfig
@@ -68,7 +67,17 @@ TODO:
     * [x] A/B mem bit
 * [x] email boom mailing list about broken visualisation
 * [x] float
-* [ ] IBDA
+* [x] pipeview script rewrite
+    * cycle time now matches waveform
+    * improved preprocessor performance
+    * fixed: wrap around seems to break a/b coloring (white instead of gray)
+* [x] float store fix:
+    * [x] test
+* [x] a/b in pipeview - why is wrap around white?
+* [x] look into branch prediction
+
+Improvements:
+* [x] IBDA
     * flush/branch misspredict handling
         * track only commits?
             * makes buildup a bit slower but no need for flush/branch
@@ -76,16 +85,26 @@ TODO:
         * associative tag array? m entry n way
     * register dependency table(RDT).
         * 32*48 bit table?
-    * tradeoff: smaller IST (could be wrong)
-    * figure out good way to get pc
-* [ ] a/b in pipeview - why is wrap around white?
-* [ ] check if it is possible to use only some of the ren_uops
-* [ ] investigate scoreboard commit mentioned by LSC instead of ROB
+    * [ ] tradeoff: smaller IST (could be wrong)?
+    * [ ] figure out good way to get pc - don't use debug_pc
+* [ ] a/b queue bypass?
+* [ ] allow queue to add fewer than core_width insns
+    * check if it is possible to use only some of the ren_uops - answer seems to be yes
 * [ ] dual issue for a/b queue?
     * should be possible by changing the issue unit+dispatch
-* [ ] a/b queue bypass?
-* [ ] ask magnus to enable issues on boom + add to chipyard
-* [ ] reduce fetch queue?
+* [ ] reduce fetch queue? Use rocket frontend?
+* [ ] investigate scoreboard commit mentioned by LSC instead of ROB
+* [ ] ask magnus to add to chipyard
 * [ ] LSC spectre 
     * demo vuln?
-* [ ] look into branch prediction
+    
+* [ ] FPGA
+    * get Z706
+    * build suitable config using chipyard
+    * generate image 
+    * profit
+* [ ] pc based on ftq - Erling
+* [ ] use lob+insn in ist - Erling    
+
+* [ ] studentweb master course
+* [ ] semester fee
