@@ -52,8 +52,45 @@ why only one IQT_INT/IQT_MEM? parameters:185
 * because existing dispatchers are stupid?
 * issue -> iregister_read -> exe_units?
 * we only want b queue to have a basic alu + maybe mul - no br/csr/div/Ifpu
-
 dis_hazards core:553
+
+branch prediction:
+* messy due to compressed (0x0080000016.0 lb a4, 0(a3) across 2 fetch packets)
+* boom seems to complete fetch packets even if prediction is different?
+* even if a taken branch is correctly predicted there is one cycle where the wrong pc is fetched
+* why is an address with C=12 valid? Should be steps of 8!
+* update.taken not used?
+* btb replacement policy is really stupid...
+
+values erling:
+    LargeBoomConfig= 4781 Dhrystone/sec
+    SmallBoomConfig= 1922
+    SmallBoomConfig WITH Large BP = 2288
+    SmallBoomConfig NLP = 1428
+david:
+    collision keep first = 1384
+    flush and tell = 1412
+    keep first + random next = 1412
+    default lsc = 1562
+    default changed tag/idx = 1384
+    keep first + random next default tag/idx = 1539
+    keep first + default tag/idx = 1509
+    flush and tell + default tag/idx = 1564
+    default - 8 wide fetch = 1547
+    default read during write = 1539 ??
+    targeted write + read during write = 1530
+    targeted write + no read during write =  1535
+small boom btb+gshare:
+    pseudo in order = 1327
+    lsc 1 alu: 1559 // decode+dispatch width is 2
+    small boom 1 alu: 1747
+
+large boom btb+gshare:
+    pseudo in-order: 1515
+    lsc 1 alu: 1760 // decode+dispatch width is 2
+    lsc 2 alu: 1858
+    small boom 1 alu: 1896
+    small boom 2 alu: 2400
 
 TODO: 
 * [x] find out what busy table bypass does
@@ -75,6 +112,7 @@ TODO:
     * [x] test
 * [x] a/b in pipeview - why is wrap around white?
 * [x] look into branch prediction
+* [x] ask magnus to add to chipyard
 
 Improvements:
 * [x] IBDA
@@ -86,7 +124,7 @@ Improvements:
     * register dependency table(RDT).
         * 32*48 bit table?
     * [ ] tradeoff: smaller IST (could be wrong)?
-    * [ ] figure out good way to get pc - don't use debug_pc
+    * [x] figure out good way to get pc - don't use debug_pc
 * [ ] a/b queue bypass?
 * [ ] allow queue to add fewer than core_width insns
     * check if it is possible to use only some of the ren_uops - answer seems to be yes
@@ -94,17 +132,13 @@ Improvements:
     * should be possible by changing the issue unit+dispatch
 * [ ] reduce fetch queue? Use rocket frontend?
 * [ ] investigate scoreboard commit mentioned by LSC instead of ROB
-* [ ] ask magnus to add to chipyard
 * [ ] LSC spectre 
     * demo vuln?
     
 * [ ] FPGA
-    * get Z706
-    * build suitable config using chipyard
-    * generate image 
-    * profit
+    * [ ] get Z706
+    * [ ] build suitable config using chipyard
+    * [ ] generate image 
 * [ ] pc based on ftq - Erling
-* [ ] use lob+insn in ist - Erling    
 
 * [ ] studentweb master course
-* [ ] semester fee
