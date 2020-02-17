@@ -128,17 +128,30 @@ Improvements:
 * [ ] a/b queue bypass?
 * [ ] allow queue to add fewer than core_width insns
     * check if it is possible to use only some of the ren_uops - answer seems to be yes
-* [ ] dual issue for a/b queue?
-    * should be possible by changing the issue unit+dispatch
 * [ ] reduce fetch queue? Use rocket frontend?
 * [ ] investigate scoreboard commit mentioned by LSC instead of ROB
-* [ ] LSC spectre 
+* [x] LSC spectre 
     * demo vuln?
     
 * [ ] FPGA
     * [ ] get Z706
-    * [ ] build suitable config using chipyard
+    * [ ] get vivado license
+    * [x] build suitable config using chipyard
     * [ ] generate image 
-* [ ] pc based on ftq - Erling
+* [x] pc based on ftq - Erling
+* [ ] rdt with physical registers - Erling
+* [ ] create timeplan!
+* [ ] A queue (with the lowest index dispatch port) gets prioritized when passing out grants
 
-* [ ] studentweb master course
+* [ ] FPGA try image
+    * [ ] get SD reader
+    * [ ] get network cable
+* [ ] dual issue for a/b queue?
+    * should be possible by changing the issue unit+dispatch
+    * [x] make float work
+    * [x] enable dual issue
+    * [ ] allow float in b?
+    * [ ] shifting iq
+* [ ] rdt ignore store data
+* [ ] filter fences and exceptions in iq?
+* [ ] fence not shown to complete in pipeview
