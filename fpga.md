@@ -1,5 +1,5 @@
 git clone https://github.com/riscv-boom/fpga-zynq boom-fpga
-cd boom-fpga/zc706
+cd ~/git/boom-fpga/zc706
 make fetch-images
 make fetch-riscv-linux
 source ~/Xilinx/Vivado/2018.2/settings64.sh
@@ -61,14 +61,23 @@ echo Copying Linux from SD to RAM... && fatload mmc 0 ${kernel_load_address} uIm
 ./fesvr-zynq pk hello
 ./fesvr-zynq +disk=/sdcard/riscv/root.bin bbl /sdcard/riscv/vmlinux
 
-scp output/example.TestHarness.SliceBoomConfig/dhrystone.riscv root@192.168.1.5:~/
+mount /dev/mmcblk0p1 /sdcard
+mkdir /sdcard
+./fesvr-zynq +disk=/sdcard/br-base.img /sdcard/br-base-bin
 
+
+scp dhrystone.riscv root@192.168.1.5:~/
+
+screen /dev/ttyUSB0 115200
+# kill screen: ctrl-A \
 # make vivado:
 # delete zc706/zc706_rocketchip_SliceBoomZynqConfig
 # delete chipyard/sims/verilator/generated-src/zynq.Top.SliceBoomZynqConfig
+cd ~/git/boom-fpga/zc706
 source ~/Xilinx/Vivado/2018.2/settings64.sh
 source ~/Xilinx/SDK/2018.2/settings64.sh
-cd git/boom-fpga/zc706
+make boot-bin CONFIG=With768MbRam_SmallBoomZynqConfig
+
 make vivado CONFIG=SliceBoomZynqConfig
 
 # geting license:

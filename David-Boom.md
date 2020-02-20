@@ -155,3 +155,10 @@ Improvements:
 * [ ] rdt ignore store data
 * [ ] filter fences and exceptions in iq?
 * [ ] fence not shown to complete in pipeview
+* [ ] fpga memory latency - l2?
+* [ ] download more ram
+* [ ] handle stalls ist mem
+* [ ] figure out uboot
+* [ ] put fpga stuff into git
+* [ ] check address stuff for non-mig image
+* [ ] make dual channel 1.75GB option
