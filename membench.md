@@ -111,3 +111,39 @@ size: 4194304, time: 64
 size: 4194304, time: 50 adj
 
 # 768MB RAM ARM 
+
+csr_time 14
+size: 64, time: 22
+size: 64, time: 8 adj
+size: 128, time: 21
+size: 128, time: 7 adj
+size: 256, time: 21
+size: 256, time: 7 adj
+size: 512, time: 21
+size: 512, time: 7 adj
+size: 1024, time: 21
+size: 1024, time: 7 adj
+size: 2048, time: 22
+size: 2048, time: 8 adj
+size: 4096, time: 42
+size: 4096, time: 28 adj
+size: 8192, time: 52
+size: 8192, time: 38 adj
+size: 16384, time: 57
+size: 16384, time: 43 adj
+size: 32768, time: 60
+size: 32768, time: 46 adj
+size: 65536, time: 61
+size: 65536, time: 47 adj
+size: 131072, time: 62
+size: 131072, time: 48 adj
+size: 262144, time: 63
+size: 262144, time: 49 adj
+size: 524288, time: 63
+size: 524288, time: 49 adj
+size: 1048576, time: 63
+size: 1048576, time: 49 adj
+size: 2097152, time: 63
+size: 2097152, time: 49 adj
+size: 4194304, time: 63
+size: 4194304, time: 49 adj

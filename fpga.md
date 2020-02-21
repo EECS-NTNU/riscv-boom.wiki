@@ -31,29 +31,7 @@ cd common/u-boot-xlnx/
 git checkout -b zynq_branch f634657
 # fails to work...
 
-#in uboot master
 
-sudo apt-get install libssl-dev
-export CROSS_COMPILE=arm-linux-gnueabihf-
-export ARCH=arm
-source ~/Xilinx/Vivado/2018.2/settings64.sh
-source ~/Xilinx/SDK/2018.2/settings64.sh
-make distclean
-make zynq_zc706_defconfig
-make
-
-
-# default bitstream seems to not be included - broken symlink...
-
-# copied files using windows...
-
-# do we need a crossover cable? - no
-
-# boot fails because /dev/mmcblk0p2 (root partition) doesn't exist - probably second partition on sd
-# in uboot terminal:
-setenv bootargs console=ttyPS0,115200 root=/dev/ram rw earlyprintk mem=512M
-
-echo Copying Linux from SD to RAM... && fatload mmc 0 ${kernel_load_address} uImage && fatload mmc 0 ${devicetree_load_address} devicetree.dtb && echo Copying ramdisk... && fatload mmc 0 ${ramdisk_load_address} ${ramdisk_image} && bootm ${kernel_load_address} ${ramdisk_load_address} ${devicetree_load_address} "console ttyPS0,115200 earlyprintk" 
 # trying https://github.com/josecm/fpga-images-zybo/blob/master/uramdisk.image.gz
 # after getting ERROR: No cores found when running ./fesvr-zynq pk hello
 
@@ -61,9 +39,9 @@ echo Copying Linux from SD to RAM... && fatload mmc 0 ${kernel_load_address} uIm
 ./fesvr-zynq pk hello
 ./fesvr-zynq +disk=/sdcard/riscv/root.bin bbl /sdcard/riscv/vmlinux
 
-mount /dev/mmcblk0p1 /sdcard
 mkdir /sdcard
-./fesvr-zynq +disk=/sdcard/br-base.img /sdcard/br-base-bin
+mount /dev/mmcblk0p1 /sdcard
+./fesvr-zynq +blkdev=/sdcard/br-base.img /sdcard/br-base-bin
 
 
 scp dhrystone.riscv root@192.168.1.5:~/

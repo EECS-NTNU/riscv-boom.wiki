@@ -9,6 +9,10 @@ source ~/git/chipyard/env.sh
 # shutdown: poweroff
 scp images/br-base-bin-nodisk  root@192.168.1.5:~/
 
+cd /riscv-spec-test
+./run.sh
+
+./marshal -v  build spec2006.json
 # spike dts: spike --dump-dts /home/david/git/FireMarshal/images/br-base-bin-nodisk
 ```
 /dts-v1/;
@@ -56,4 +60,92 @@ scp images/br-base-bin-nodisk  root@192.168.1.5:~/
     compatible = "ucb,htif0";
   };
 };
+```
+
+boom dts
+
+```
+ {
+  #address-cells = <0x00000001>;
+  #size-cells = <0x00000001>;
+  compatible = "freechips,rocketchip-unknown-dev";
+  model = "freechips,rocketchip-unknown";
+  cpus {
+    #address-cells = <0x00000001>;
+    #size-cells = <0x00000000>;
+    cpu@0 {
+      clock-frequency = <0x00000000>;
+      compatible = "ucb-bar,boom0", "riscv";
+      d-cache-block-size = <0x00000040>;
+      d-cache-sets = <0x00000040>;
+      d-cache-size = <0x00004000>;
+      d-tlb-sets = <0x00000001>;
+      d-tlb-size = <0x00000008>;
+      device_type = "cpu";
+      hardware-exec-breakpoint-count = <0x00000000>;
+      i-cache-block-size = <0x00000040>;
+      i-cache-sets = <0x00000040>;
+      i-cache-size = <0x00004000>;
+      i-tlb-sets = <0x00000001>;
+      i-tlb-size = <0x00000020>;
+      mmu-type = "riscv,sv39";
+      next-level-cache = <0x00000001>;
+      reg = <0x00000000>;
+      riscv,isa = "rv64imafdc";
+      riscv,pmpregions = <0x00000008>;
+      status = "okay";
+      timebase-frequency = <0x000f4240>;
+      tlb-split;
+      interrupt-controller {
+        #interrupt-cells = <0x00000001>;
+        compatible = "riscv,cpu-intc";
+        interrupt-controller;
+        phandle = <0x00000003>;
+      }
+    }
+  }
+  memory@80000000 {
+    device_type = "memory";
+    reg = <0x80000000 0x30000000>;
+    phandle = <0x00000001>;
+  }
+  soc {
+    #address-cells = <0x00000001>;
+    #size-cells = <0x00000001>;
+    compatible = "freechips,rocketchip-unknown-soc", "simple-bus";
+    ranges;
+    blkdev-controller@10015000 {
+      compatible = "ucbbar,blkdev";
+      interrupt-parent = <0x00000002>;
+      interrupts = <0x00000003>;
+      reg = <0x10015000 0x00001000>;
+      reg-names = "control";
+    }
+    error-device@3000 {
+      compatible = "sifive,error0";
+      reg = <0x00003000 0x00001000>;
+    }
+    external-interrupts {
+      interrupt-parent = <0x00000002>;
+      interrupts = <0x00000001 0x00000002>;
+    }
+    interrupt-controller@c000000 {
+      #interrupt-cells = <0x00000001>;
+      compatible = "riscv,plic0";
+      interrupt-controller;
+      interrupts-extended = <0x00000003 0xffffffff 0x00000003 0x00000009>;
+      reg = <0x0c000000 0x04000000>;
+      reg-names = "control";
+      riscv,max-priority = <0x00000003>;
+      riscv,ndev = <0x00000003>;
+      phandle = <0x00000002>;
+    }
+    rom@10000 {
+      compatible = "sifive,rom0";
+      reg = <0x00010000 0x00010000>;
+      reg-names = "mem";
+    }
+  }
+}
+
 ```

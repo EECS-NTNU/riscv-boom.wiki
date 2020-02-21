@@ -113,8 +113,6 @@ TODO:
 * [x] a/b in pipeview - why is wrap around white?
 * [x] look into branch prediction
 * [x] ask magnus to add to chipyard
-
-Improvements:
 * [x] IBDA
     * flush/branch misspredict handling
         * track only commits?
@@ -125,28 +123,37 @@ Improvements:
         * 32*48 bit table?
     * [ ] tradeoff: smaller IST (could be wrong)?
     * [x] figure out good way to get pc - don't use debug_pc
+* [x] LSC spectre - erling
+    * demo vuln?
+* [x] FPGA
+    * [x] get Z706
+    * [x] get vivado license
+    * [x] build suitable config using chipyard
+    * [x] generate image 
+    * works and runs linux!
+* [x] pc based on ftq - Erling
+* [x] rdt with physical registers - Erling
+* [x] fpga memory latency - l2?
+    * did some benchmarking
+* [x] download more ram
+* [x] put fpga stuff into git
+* [x] check address stuff for non-mig image
+* [x] remove unneccessary peripherals (block device etc)
+    * turns out to be important after all
+* [x] find out what WithoutTLMonitors does
+    * deactivates tilelink monitoring - apparently faster synthesis/compilation
+
+Improvements:
 * [ ] a/b queue bypass?
 * [ ] allow queue to add fewer than core_width insns
     * check if it is possible to use only some of the ren_uops - answer seems to be yes
 * [ ] reduce fetch queue? Use rocket frontend?
 * [ ] investigate scoreboard commit mentioned by LSC instead of ROB
-* [x] LSC spectre 
-    * demo vuln?
-    
-* [ ] FPGA
-    * [ ] get Z706
-    * [ ] get vivado license
-    * [x] build suitable config using chipyard
-    * [ ] generate image 
-* [x] pc based on ftq - Erling
-* [ ] rdt with physical registers - Erling
-* [ ] create timeplan!
 * [ ] A queue (with the lowest index dispatch port) gets prioritized when passing out grants
-
-* [ ] FPGA try image
-    * [ ] get SD reader
-    * [ ] get network cable
-* [ ] dual issue for a/b queue?
+    * figure out better mechanism
+* [ ] create timeplan!
+* [ ] start writing methodology!
+* [/] dual issue for a/b queue?
     * should be possible by changing the issue unit+dispatch
     * [x] make float work
     * [x] enable dual issue
@@ -155,10 +162,8 @@ Improvements:
 * [ ] rdt ignore store data
 * [ ] filter fences and exceptions in iq?
 * [ ] fence not shown to complete in pipeview
-* [ ] fpga memory latency - l2?
-* [ ] download more ram
 * [ ] handle stalls ist mem
 * [ ] figure out uboot
-* [ ] put fpga stuff into git
-* [ ] check address stuff for non-mig image
-* [ ] make dual channel 1.75GB option
+* [ ] make "dual channel" 1.75GB option - hack into CanHaveMasterAXI4MemPort
+    * probably 1.5GB due to interleaving
+* [ ] https://github.com/ccelio/coremarkpro-util-make-riscv
