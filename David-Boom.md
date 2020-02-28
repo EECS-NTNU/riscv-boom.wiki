@@ -23,7 +23,7 @@ python2 o3-pipeview.py --color --store_completions -o pipeview.out clean_trace.o
 less -r pipeview.out
 
 
-cd git/chipyard
+cd ~/git/chipyard
 source env.sh
 cd sims/verilator
 
@@ -142,6 +142,14 @@ TODO:
     * turns out to be important after all
 * [x] find out what WithoutTLMonitors does
     * deactivates tilelink monitoring - apparently faster synthesis/compilation
+* [x] use ARM core RAM as ramdisk - copy image from sd before running
+    * based on dd this seems to not affect performance
+* [x] figure out uboot
+    * turns out there was some config stored in spi flash
+* [x] check why tinymembench is broken
+    * seems to originate from clock update?
+    * nope - slice vs small?
+    * solved - wrong ram size....
 
 Improvements:
 * [ ] a/b queue bypass?
@@ -163,7 +171,15 @@ Improvements:
 * [ ] filter fences and exceptions in iq?
 * [ ] fence not shown to complete in pipeview
 * [ ] handle stalls ist mem
-* [ ] figure out uboot
 * [ ] make "dual channel" 1.75GB option - hack into CanHaveMasterAXI4MemPort
     * probably 1.5GB due to interleaving
 * [ ] https://github.com/ccelio/coremarkpro-util-make-riscv
+* [ ] get things top work on pynq?
+    * probably can wait until others want to benchmark
+* [ ] segmentation fault on hmmer/h264ref - in qemu
+    * seems to work on the fpga
+* [ ] how to get a score for SPEC?
+* [ ] do we want to keep the error device?
+* [ ] run fio 
+* [ ] RdtBasic store fix
+* [ ] performance counter assertion

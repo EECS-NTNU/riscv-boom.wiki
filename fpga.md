@@ -44,6 +44,7 @@ mount /dev/mmcblk0p1 /sdcard
 ./fesvr-zynq +blkdev=/sdcard/br-base.img /sdcard/br-base-bin
 
 
+ssh root@192.168.1.5
 scp dhrystone.riscv root@192.168.1.5:~/
 
 screen /dev/ttyUSB0 115200
@@ -56,15 +57,33 @@ source ~/Xilinx/Vivado/2018.2/settings64.sh
 source ~/Xilinx/SDK/2018.2/settings64.sh
 make boot-bin CONFIG=With768MbRam_SmallBoomZynqConfig
 
+cd ~/git/boom-fpga/zc706_MIG
+source ~/Xilinx/Vivado/2018.2/settings64.sh
+source ~/Xilinx/SDK/2018.2/settings64.sh
+make boot-bin CONFIG=With1GbRam_SmallBoomZynqConfig
+
 make vivado CONFIG=SliceBoomZynqConfig
 
 # geting license:
-# if lmutil in Vivado/2018.2/bin/unwrapped/lnx64.o doesn't work:
-ln -s /lib64/ld-linux-x86-64.so.2 /lib64/ld-lsb-x86-64.so.3
-# in ~/Xilinx/Vivado/2018.2/bin/unwrapped/lnx64.o :
-./lmutil lmstat -a -c 27000@xilinx.lisens.ntnu.no
 # add to .bashrc
 export XILINXD_LICENSE_FILE=27000@xilinx.lisens.ntnu.no
+# in ~/Xilinx/Vivado/2018.2/bin/unwrapped/lnx64.o :
+./lmutil lmstat -a -c 27000@xilinx.lisens.ntnu.no
 ./lmutil lmstat -a
-# removed trial.lic from ~/.Xilinx
+# if lmutil in Vivado/2018.2/bin/unwrapped/lnx64.o doesn't work:
+ln -s /lib64/ld-linux-x86-64.so.2 /lib64/ld-lsb-x86-64.so.3
 # vivado has to be started from the command line
+
+#rebuilding fesvr:
+make fesvr-zynq
+# doesn't work 
+
+# update boot.bin
+scp zc706_MIG_rocketchip_With1GbRam_SmallBoomZynqConfig/deliver_output/BOOT.bin  root@192.168.1.5:/sdcard/
+
+# copy bitstream to arm linux
+scp zc706_MIG_rocketchip_With1GbRam_SliceBoomZynqConfig/deliver_output/rocketchip_wrapper.bit  root@192.168.1.5:~/
+#program fpga from linux:
+cat rocketchip_wrapper.bit >/dev/xdevcfg
+# if programming was successful this should be 1
+cat /sys/class/xdevcfg/xdevcfg/device/prog_done
