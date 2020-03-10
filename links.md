@@ -1,0 +1,1 @@
+midas - firesim internals: http://davidbiancolin.github.io/papers/goldengate-iccad19.pdf
