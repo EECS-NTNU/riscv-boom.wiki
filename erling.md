@@ -6,23 +6,75 @@
 [ ] AMO research \
     [x] RISC-V ISA \
     [ ] BOOM AMO exeuction \
-[ ] Branch Prediction
-[ ] LSU re-design \
-[ ] Spectre research \
+[x] Branch Prediction
+[x] LSU re-design \
+[x] Spectre research \
+[x] RDT & IST use SyncMem and add a CC \
+[ ] LSC report
+  [ ] Define chapters and subchapters
+  [ ] Assign to D&E
+[ ] Research Issue Unit and how to include DnB!
+[ ] Install Vivado and get the synthesize flow up-and-running
+[ ] Nested configs in chipyard
+[x] Performance counters
+  [x] instr in A, instr in B
+[ ] riscv-tests
+  [x] single-threaded
+  [ ] MT
+ 
+[ ] DnB re-read
 
+
+
+
+## Spectre
+status:
+Seems as if AUIPC still is not added to the B-Q. Could be a more subtle issue
+with the IBDA. Look into that tomorrow
+
+## Scoreboarding
+- Tommasulos algo: This assumes data-in-rob
+- BOOM has data-in-rf
+- ROB functions
+    - Enqueu insts in-order from Dispatcher
+    - Accept Write-Backs from FUs Out-of-order
+    - Commit/Rollback from head
+    - Branch resolution
+    - LSU I/=
+- LSC ROB specs:
+    - Enq insts in-order after Ren2
+    - 
+
+
+## DAE architecutre
+- Decoupled into A-Processor and E-Processor. 
+- Loaded data is either used internally in A or added to a AEQ-FIFO
+- Data for storage can be added to the A-Procs through a EAQ-FIFO
+- Other than that. Not so interesting
+## FTQ
+Fix commit to RDT I think RDT should take PC and dst
+Fix filtering out a uop that did fire
 
 ## Benchmarking the LSC with various parameters:
 
 ### Params
 - The various sizes of the GShare and the Tage will affect the performance
-- A/B-Q
+- A/B-Qf
 
 ### What should we compare it with?
 - LargeBoomConfig?
     - Maybe talk more about 2-wide or 4-wide
-    
+- Rocket?
+- Run the benchmark suite is good for now. I would say
 
-
+## Follow-up reading from LSC paper:
+[28] Shifting focus from single-thread performance to max chip performance within power budget
+[10] MLP and MHP
+[15,25] Long runahead execution and prefetch independent memory accesses
+[4,8,15,24,25] Slice in HW for speculation or re-execution
+[9,12,,18,26] Caching slices to avoid rebuilding them
+All above slicing techniques introduces expensive overhead that LSC aims to remove
+[33] Decoupled Access/Execute architechture, Similar to LSC
 
 
 ## Branch Prediction
@@ -79,6 +131,11 @@ SmallBoomConfig NLP = 1428
 - STD possibly arrives out-of-order wrt to LDA and STA.
     - STD in-order wrt itself
     - = No need of allocation at rename stage?
+
+Loads must still check the LAQ for earlier loads to same address and in that
+case NACK and put to sleep
+Loads must search through the SAQ to find potential conflicts and do
+a store-data-forward if present
     
 ### BOOM LSU
 - LAQ
@@ -105,6 +162,57 @@ SmallBoomConfig NLP = 1428
         - exe (req from MemAddrCalc, memWidth=
         - dis_uops (from dispatch stage, in-order)
         - fp_stdata which is ExeUnitResp
+
+- Store dependency mask and live_store_mask should be unecessary?
+- stq_head = next store to clear from STQ (i.e. send to DMEM)
+- stq_commit_head = next store to commit
+- stq_execute_head = next store to execute. How is it different than head?
+- h_s1 = do TLB h_s2 = 
+
+
+#### Enqueue
+- st_dep_mask can be removed?
+- Takes stores and loads at dispatch. If LSU is full they will block everything
+  at Rename. I think its better to do at Dispatch to Issue Queues
+- Next step. Remove Enqueue stage altogheter since it is redundant
+- Keep youngest stq_idx because its from there we must search for hits
+- In reality. Skip the whole Enqueue. Queue Loads and Store Addresses as they
+  arrive. When they fire directly they must search the entire SAQ for a hit.
+But when they miss they have to go to sleep and must store store address. OR.
+they are stored in the same buffer??
+- Also enqueue stage. fence_dmem from core to dmem
+- fencei_rdy = stq_empty && dmem ordered
+
+#### Execute
+- mem_xcpt signals
+- will_fire
+  - load_incoming
+  - stad_incoming
+  - sta_incoming
+  - std_incoming
+  - sfence
+  - hella_incoming
+  - hella_wakeup
+  - release
+  - load_retry
+  - sta_retry
+  - store_commit
+  - load_wakeup
+ 
+- block_load_mask : which loads have just been sent to DMEM? 1 or 2 CC ago
+- store_needs_order : something with store at commit head
+- ldq_incoming_e, stq_incoming_e ldq_retry_e reference ENTRY. Wires to the
+  entries
+- stq_commit_e = stq(stq_execute_head) WHY not commit_head?
+- can_fire logic
+  - can_fire_release only if w == memWidth-1 (only on the last port)
+  - can_fire_load_retry only if w == memWidth-1
+  - what are these hella_incoming and hella_wakeup?
+
+#### Controller logic
+- tlb_avail, dc_avail, lcam_avail, rob_avail. What are the two latest
+- Will_fires are ordered after priority
+
 
 
 ## Spectre
@@ -316,4 +424,64 @@ Each EU has 1 req port
 Each issue port is connected to 1 Eu
 1 IQ can map to several EUs
 
+# Delay and Bypass: Ready and Criticality Aware Instruction Scheduling in OoO
+- 95% perf of OoO while using 33% of scheduling energy.
+- IQ uses 18-40% of core power
+- Wakeup and select
+- Ready Instructions: Ready at Dispatch, we get this when we read the Map
+  Table.
+- Critical Instruction: Belongs to a memory slice.
+- Non critical instructions goes in a cheap FIFO called DLQ. Head is dequeued
+  when it is X instructions away from Head Of ROB. Either issue directly or is
+inserted into the IQ.
+- Critical&Ready goes into a CRQ FIFO and are dispatched directly, since we know
+  they are ready we dont have to do a lookup at the head (we have to for the
+DLQ)
+- Critical&Non-Ready goes in the minimized IQ
 
+
+## Paths through the Dispatch/Issue
+
+### A: DLQ and Issue
+- Inst not in IST, ready at dispatch OR  ready while waiting in DLQ. Is Issued
+  directly from Head of DLQ
+
+### B: DLQ -> IQ -> Issue
+- Inst not in IST, not ready at dispatched. From Head of DLQ does a Map table
+  lookup, not ready is then moved from head of DLQ to IQ
+
+### C: IQ
+- Inst IN IST but not ready. Dispatched to IQ. Issued at convinience
+- Loads and stores go here
+
+### D: CRQ
+- Inst IN IST and READY at Dispatch. Dispatched to CRQ FIFO and Issued from
+  Head of CRQ.
+
+We use a 4-wide core and have
+1. Priority DLQ
+2. Pri IQ
+3. Pri CRQ
+
+Can Issue up-to 2 instructions from IQ
+Up-to 2 instructions from DLQ/CRQ.
+Should we do 1 or 0 for DLQ and CRQ? Would simplify alot? 
+
+## Code refactoring for LSC->DNB
+
+- What is UNIQUELY LSC?
+- LSC Dispatcher 
+- LSC Issue Unit
+
+- What is UNIQUELY DNB?
+- DnB Dispatcher
+- DNB Unified Issue Queue
+
+- What is factored out?
+- IBDA stuff, gets its own Option[IbdaParams]
+- Busy-lookup. get its own Option[BusyLookupParams]
+
+
+
+
+ 
