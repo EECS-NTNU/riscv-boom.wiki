@@ -55,7 +55,6 @@ that are split into Active, Future and Completed tasks.
 * Deadline: ?
 
 
-
 ## Completed Tasks
 ### Task: Split stores
 * Owner: E
