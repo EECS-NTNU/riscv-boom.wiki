@@ -75,8 +75,18 @@ ln -s /lib64/ld-linux-x86-64.so.2 /lib64/ld-lsb-x86-64.so.3
 # vivado has to be started from the command line
 
 #rebuilding fesvr:
+```
+cd ~/git/boom-fpga/zc706
+# configure environment
+source ~/Xilinx/Vivado/2018.2/settings64.sh
+source ~/Xilinx/SDK/2018.2/settings64.sh
+source ~/git/chipyard/env.sh
+# remove build dir
+rm -rf ../common/build
 make fesvr-zynq
-# doesn't work 
+scp ../common/build/ root@192.168.1.5:~/
+```
+
 
 # update boot.bin
 scp zc706_MIG_rocketchip_With1GbRam_SmallBoomZynqConfig/deliver_output/BOOT.bin  root@192.168.1.5:/sdcard/

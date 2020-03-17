@@ -27,7 +27,7 @@ cd /riscv-spec-test
 ```
 ./marshal -v launch spec2006.json
 ```
-
+./fesvr-zynq +blkdev=/sdcard/spec2006.img /sdcard/spec2006-bin
 
 # (seqential) io performance
 
