@@ -1,0 +1,34 @@
+# setting up on a new pc
+
+sudo apt install net-tools
+sudo apt install htop
+sudo snap install intellij-idea-ultimate --classic
+sudo apt install openconnect
+#multi terminal history into one:
+export PROMPT_COMMAND='history -a'
+
+sudo apt install git
+sudo apt install make
+sudo apt install autoconf
+sudo apt install gawk
+sudo apt install gettext
+# go through:
+https://chipyard.readthedocs.io/en/latest/Chipyard-Basics/Initial-Repo-Setup.html
+
+# install vivado
+https://blog.lazy-evaluation.net/posts/linux/vivado-2018.3-buster.html
+sudo apt install libtinfo5
+./Xilinx_Vivado_SDK_Web_2018.2_0614_1954_Lin64.bin
+# add to ~/.bashrc
+export XILINXD_LICENSE_FILE=27000@xilinx.lisens.ntnu.no
+# fix license stuff
+sudo ln -s /lib64/ld-linux-x86-64.so.2 /lib64/ld-lsb-x86-64.so.3
+
+# chipyard
+git clone https://github.com/EECS-NTNU/chipyard.git
+git checkout LSC-dev
+./scripts/init-submodules-no-riscv-tools.sh
+./scripts/build-toolchains.sh
+cd generators/boom/
+git checkout DNB-dev
+cd ../..
