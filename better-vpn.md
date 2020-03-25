@@ -20,6 +20,7 @@ sudo sh -c "echo 'nameserver 8.8.8.8' > /etc/netns/ntnuvpn/resolv.conf"
 # activate vpn
 sudo ip netns exec ntnuvpn sudo openconnect vpn.ntnu.no
 
+
 #run vivado in namespace:
 sudo ip netns exec ntnuvpn vivado
 
@@ -30,3 +31,6 @@ sudo ip netns exec ntnuvpn ifconfig
 # check license server:
 cd ~/Xilinx/Vivado/2018.2/bin/unwrapped/lnx64.o
 sudo ip netns exec ntnuvpn ./lmutil lmstat -a
+# check if ip changes with vpn
+curl 'https://api.ipify.org?format=json'
+sudo ip netns exec ntnuvpn curl 'https://api.ipify.org?format=json'
