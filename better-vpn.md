@@ -28,7 +28,9 @@ sudo ip netns exec ntnuvpn sudo openconnect vpn.ntnu.no
 # for some reason the path and license file seems to have to be explicit on ubuntu 20.04
 sudo --preserve-env=PATH,XILINXD_LICENSE_FILE ip netns exec ntnuvpn vivado
 export NTNUVPN="sudo --preserve-env=PATH,XILINXD_LICENSE_FILE ip netns exec ntnuvpn"
-
+# terminal in namespace
+sudo --preserve-env=PATH,XILINXD_LICENSE_FILE ip netns exec ntnuvpn bash
+su david
 
 #debug:
 sudo ip netns exec ntnuvpn ping ntnu.no
