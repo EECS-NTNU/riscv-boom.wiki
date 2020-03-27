@@ -28,6 +28,7 @@ sudo ln -s /lib64/ld-linux-x86-64.so.2 /lib64/ld-lsb-x86-64.so.3
 
 # chipyard
 git clone https://github.com/EECS-NTNU/chipyard.git
+cd chipyard
 git checkout LSC-dev
 ./scripts/init-submodules-no-riscv-tools.sh
 ./scripts/build-toolchains.sh
