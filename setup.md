@@ -1,5 +1,5 @@
 # setting up on a new pc
-
+```
 sudo apt install net-tools
 sudo apt install htop
 sudo snap install intellij-idea-ultimate --classic
@@ -51,3 +51,4 @@ git submodule update
 source ~/Xilinx/Vivado/2018.2/settings64.sh
 source ~/Xilinx/SDK/2018.2/settings64.sh
 source ~/git/chipyard/env.sh
+```
