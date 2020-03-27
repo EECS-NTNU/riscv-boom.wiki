@@ -14,6 +14,8 @@ sudo apt install make
 sudo apt install autoconf
 sudo apt install gawk
 sudo apt install gettext
+sudo apt-get install libfl2  # Ubuntu only (ignore if gives error)
+sudo apt-get install libfl-dev  # Ubuntu only (ignore if gives error)
 # go through:
 https://chipyard.readthedocs.io/en/latest/Chipyard-Basics/Initial-Repo-Setup.html
 
