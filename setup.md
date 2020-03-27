@@ -2,6 +2,7 @@
 ```
 sudo apt install net-tools
 sudo apt install htop
+sudo apt install snap
 sudo snap install intellij-idea-ultimate --classic
 sudo apt install openconnect
 sudo apt install gtkwave
