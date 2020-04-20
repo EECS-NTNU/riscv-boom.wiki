@@ -25,7 +25,10 @@ scp fpga-images-zc706/uramdisk.image.gz  root@192.168.1.5:/sdcard/
 # live update pk
 scp ../common/build/pk root@192.168.1.5:~/pk
 # dump pk
-riscv64-unknown-elf-objdump -d ../common/build/pk
+riscv64-unknown-elf-objdump -d ../common/build/pk > ../common/build/pk.dump
+# copy to verilator folder
+cp ../common/build/pk ~/git/chipyard/sims/verilator/pk
+cp ../common/build/pk.dump ~/git/chipyard/sims/verilator/pk.dump
 ```
 # performance events
 performance events should be kept equal between rocket and boom
@@ -84,12 +87,11 @@ performance events should be kept equal between rocket and boom
 0x0101 nop
 0x0201 nop
 0x0401 nop
-0x0801 nop
-0x1001 I$ blocked
-0x2001 nop
-0x4001 branch misprediction
-0x8001 control-flow target misprediction
-0x10001 flush
+0x0801 I$ blocked
+0x1001 nop
+0x2001 branch misprediction
+0x4001 control-flow target misprediction
+0x8001 flush
 
 0x0102 I$ miss
 0x0202 nop - D$ miss
@@ -98,8 +100,11 @@ performance events should be kept equal between rocket and boom
 0x1002 nop - DTLB miss
 0x2002 L2 TLB miss
 
-0x0103 A-Q0
-0x0203 B-Q0
-0x0403 A-Q1
-0x0803 B-Q1
+0x0103 DLQ0
+0x0203 CRQ0
+0x0403 IQ0
+
+0x0104 DLQ1
+0x0204 CRQ1
+0x0404 IQ1
 ```

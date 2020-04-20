@@ -150,6 +150,9 @@ TODO:
     * seems to originate from clock update?
     * nope - slice vs small?
     * solved - wrong ram size....
+* [x] make critical insns got to iq instead of dlq
+* [x] make queue statistics automatic + dependent on core width
+* [x] rdt ignore store data
 
 Improvements:
 * [ ] a/b queue bypass?
@@ -159,15 +162,12 @@ Improvements:
 * [ ] investigate scoreboard commit mentioned by LSC instead of ROB
 * [ ] A queue (with the lowest index dispatch port) gets prioritized when passing out grants
     * figure out better mechanism
-* [ ] create timeplan!
-* [ ] start writing methodology!
 * [/] dual issue for a/b queue?
     * should be possible by changing the issue unit+dispatch
     * [x] make float work
     * [x] enable dual issue
     * [ ] allow float in b?
     * [ ] shifting iq
-* [ ] rdt ignore store data
 * [ ] filter fences and exceptions in iq?
 * [ ] fence not shown to complete in pipeview
 * [ ] handle stalls ist mem
@@ -183,3 +183,44 @@ Improvements:
 * [ ] run fio 
 * [ ] RdtBasic store fix
 * [ ] performance counter assertion
+* [ ] Get the benchmarks in our own repo
+* [ ] Modify such that we print our perf-counters as well
+* [ ] Flush ist on flush.i?
+* [ ] Pseudo in order
+    * store handeling
+* [ ] L2 Cache
+    * https://github.com/sifive/block-inclusivecache-sifive
+* [ ] see if large boom fits in fpga
+* [ ] support for local fpgas on firesim roadmap
+* [ ] fased dram model: https://people.eecs.berkeley.edu/~biancolin/papers/fased-fpga19.pdf
+* [ ] firesim for zc706?
+* [ ] sync ram bug report
+* [ ] fix branch mispredict in pk
+* [ ] figure out in order float store
+* [ ] medium & large died during astar
+* [ ] DnB busytable bypass?
+* [ ] CSR marchid and mimpid?
+* [ ] why does RDT take 2 cycles?
+* [ ] bram based rdt
+* [ ] spike ibda?
+    * float loads?
+    * compressed stuff
+* [ ] mark stuff when adding to ist
+
+* [ ] libquantum sc
+* [ ] create timeplan!
+* [ ] start writing methodology!
+
+* [ ] investigate DnB IQ issue width
+* [ ] CRQ DLQ width - erling
+* [ ] DLQ urgency
+* [ ] branch always taken
+* [ ] BIM
+* [ ] misprediction at retire - erling
+* [ ] stats at retire
+* [ ] # syscalls in proxykernel
+* [ ] measure linux time
+* [ ] casino
+* [ ] overhead comparison
+* [ ] ibda for branches?
+* [ ] proxy kerne lvirtual memory

@@ -25,9 +25,8 @@ make boot-bin CONFIG=With768MbRam_SmallBoomZynqConfig
 ###option 1: update and reboot:
 persistent
 ```
-# in arm linux - mount sd:
-mkdir /sdcard
-mount /dev/mmcblk0p1 /sdcard
+# in arm linux - mount sd + passwordless ssh
+./
 ```
 ```
 # update boot.bin on sd

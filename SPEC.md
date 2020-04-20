@@ -22,11 +22,33 @@ cd ~/riscv-spec-test
 nohup ./run.sh &
 # to quit: top -> kill ppid -> kill pid
 
+#flash and run:
+```
+#program fpga from arm linux:
+cat rocketchip_wrapper.bit >/dev/xdevcfg
+# if programming was successful this should be 1
+cat /sys/class/xdevcfg/xdevcfg/device/prog_done
+# test with simple program
+./fesvr-zynq pk hello
+# go to spec folder
+cd ~/riscv-spec-test
+# remove old output
+rm -rf output/
+# run in background and redirect output to riscv-spec-test/nohup.out - https://unix.stackexchange.com/questions/3886/difference-between-nohup-disown-and
+nohup ./run.sh &
+tail -f nohup.out
+```
+
 # update run.sh
 scp -r riscv-spec-test/run.sh root@192.168.1.5:~/riscv-spec-test/run.sh
 
 # copy back results
 scp -r root@192.168.1.5:~/riscv-spec-test/output/ ./output-small/
+
+pk libquantum:
+Assertion failed: L1DCache failed too many SCs in a row
+    at dcache.scala:669 assert(debug_sc_fail_cnt < 100.U, "L1DCache failed too many SCs in a row")
+
 
 # approximate runtimes: (ls --full-time -tr) - under fpga risc-v linux
 ```

@@ -27,6 +27,13 @@ cd /riscv-spec-test
 ```
 ./marshal -v launch spec2006.json
 ```
+./fesvr-zynq +blkdev=/sdcard/spec2006.img /sdcard/spec2006-bin
+
+# mount image in ARM so data can be transferred
+root@zynq:~# mkdir /spec2006
+root@zynq:~# mount -o loop /sdcard/spec2006.img /spec2006    
+root@zynq:~# umount /spec2006/
+root@zynq:~# rm -r /spec2006/
 
 
 # (seqential) io performance
