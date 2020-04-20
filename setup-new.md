@@ -54,7 +54,7 @@ git submodule update
 # create vpn namespace terminal:
 ~/git/riscv-boom.wiki/scripts/vpn-shell.sh
 # in that terminal:
-cd zc706_MIG/
+cd ~/git/fpga-zynq/zc706_MIG/
 source ~/Xilinx/Vivado/2018.2/settings64.sh
 source ~/Xilinx/SDK/2018.2/settings64.sh
 source ~/git/chipyard/env.sh
@@ -72,4 +72,20 @@ pip3 install -r python-requirements.txt
 ./init-submodules.sh
 source ~/git/chipyard/env.sh
 ./marshal -v build workloads/br-base.json
+```
+## add ssh key for passwordless zynq
+```
+# create ssh keypair:
+ssh-keygen -t rsa
+# use default options
+cd ~/git/fpga-zynq/zc706
+make ramdisk-open
+# append ssh key to authorized keys
+cat ~/.ssh/id_rsa.pub >> ramdisk/home/root/.ssh/authorized_keys
+make ramdisk-close
+sudo rm -rf ramdisk
+# start zynq (ssh root@192.168.1.5 pw:root) and run ./init-sd-ssh.sh on it
+# copy image over
+scp fpga-images-zc706/uramdisk.image.gz root@192.168.1.5:/sdcard/
+# reboot zynq
 ```

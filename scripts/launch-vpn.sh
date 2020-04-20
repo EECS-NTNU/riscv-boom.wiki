@@ -1,5 +1,8 @@
 #!/bin/bash
 
+set -x
+# remove if it exists
+sudo ip netns delete ntnuvpn
 set -ex
 #based on: https://schnouki.net/post/2014/openvpn-for-a-single-application-on-linux/
 

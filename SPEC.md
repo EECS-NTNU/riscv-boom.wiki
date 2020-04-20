@@ -1,5 +1,10 @@
-# own everything in spec folder - lock symbols before
 export SPEC_DIR=~/git/spec2006v1.2
+cd $SPEC_DIR/
+# own everything in spec folder - lock symbols before
+chown -R $USER .
+chmod -R 777 .
+./install.sh
+cd ~/git/Speckle/
 source ~/git/chipyard/env.sh
 ./gen_binaries.sh --compile --copy
 # segmentation fault on hmmer/h264ref - in qemu

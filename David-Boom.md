@@ -27,6 +27,10 @@ cd ~/git/chipyard
 source env.sh
 cd sims/verilator
 
+cd ~/git/FireMarshal/boards/firechip/base-workloads/spec2006/overlay/riscv-spec-test/400.perlbench
+~/git/chipyard/sims/verilator/simulator-example-DnbBoomConfig-debug -V ~/git/chipyard/sims/verilator/pk -s perlbench -I. -I./lib gv.pl > /home/david/git/FireMarshal/boards/firechip/base-workloads/spec2006/overlay/riscv-spec-test/output/perlbench.1.out
+
+
 test: // needs folder intact?
 make -j6 run-fast CONFIG=SliceBoomConfig
 
@@ -92,7 +96,7 @@ large boom btb+gshare:
     small boom 1 alu: 1896
     small boom 2 alu: 2400
 
-TODO: 
+Done: 
 * [x] find out what busy table bypass does
     * allows phyiscal registers to be set busy and correctly looked up in the same cycle -disabled by default and unnecessary for LSC
 * [x] branch masking details - i.e. is it necessary to track in A/B-queue
@@ -153,29 +157,71 @@ TODO:
 * [x] make critical insns got to iq instead of dlq
 * [x] make queue statistics automatic + dependent on core width
 * [x] rdt ignore store data
-
-Improvements:
-* [ ] a/b queue bypass?
-* [ ] allow queue to add fewer than core_width insns
+* [x] # syscalls in proxykernel
+* [x] measure linux time
+* [x] casino
+* [x] overhead comparison
+* [x] timer interrupt based timeout for PK
+    * modified fesvr instead
+* [x] perlbench 0 fails for dnb
+    * solved
+* [x] L2 Cache
+    * https://github.com/sifive/block-inclusivecache-sifive
+* [x] see if large boom fits in fpga
+* [x] try new chipyard.config.WithL2TLBs(1024) ++ on fpga
+* [x] allow queue to add fewer than core_width insns
     * check if it is possible to use only some of the ren_uops - answer seems to be yes
-* [ ] reduce fetch queue? Use rocket frontend?
-* [ ] investigate scoreboard commit mentioned by LSC instead of ROB
-* [ ] A queue (with the lowest index dispatch port) gets prioritized when passing out grants
-    * figure out better mechanism
+* [x] Get the benchmarks in our own repo
+* [x] Modify such that we print our perf-counters as well
+* [x] sync ram bug report
+* [x] figure out in order float store
+* [x] CRQ DLQ width - erling
+* [x] DLQ urgency
+
+TODO:
+* [ ] ibda for branches?
+    * [x] created Dnb config
 * [/] dual issue for a/b queue?
     * should be possible by changing the issue unit+dispatch
     * [x] make float work
     * [x] enable dual issue
     * [ ] allow float in b?
     * [ ] shifting iq
-* [ ] filter fences and exceptions in iq?
+* [ ] Pseudo in order
+    * store handeling
+    * [ ] port from cas
+* [ ] a/b queue bypass?
+* [ ] investigate scoreboard commit mentioned by LSC instead of ROB
+* [ ] A queue (with the lowest index dispatch port) gets prioritized when passing out grants
+    * figure out better mechanism
+* [ ] https://github.com/ccelio/coremarkpro-util-make-riscv
+    * probably can wait until others want to benchmark
+* [ ] Flush ist on flush.i?
+* [ ] fix branch mispredict in pk
+* [ ] bram based rdt
+* [ ] mark stuff when adding to ist
+* [ ] investigate DnB IQ issue width
+* [ ] misprediction at retire - erling
+* [ ] stats at retire
+* [ ] how do trace based simulators handle branch resolution/prediction?
+* [ ] use striped version (print, assert, dontTouch) for size statistics
+* [ ] unified small
+* [ ] performance with different queues
+* [ ] slice issue priority
+* [ ] cas queue sizes
+* [ ] todo: benchmark dual core memory access time
+* [ ] check frontend cycles stuff
+* [ ] ibda for branches
+* [ ] investigate freelist size
+
+Nope:
+* [ ] reduce fetch queue? Use rocket frontend?
 * [ ] fence not shown to complete in pipeview
-* [ ] handle stalls ist mem
+* [ ] filter fences and exceptions in iq?
 * [ ] make "dual channel" 1.75GB option - hack into CanHaveMasterAXI4MemPort
     * probably 1.5GB due to interleaving
-* [ ] https://github.com/ccelio/coremarkpro-util-make-riscv
+* [ ] handle stalls ist mem
 * [ ] get things top work on pynq?
-    * probably can wait until others want to benchmark
 * [ ] segmentation fault on hmmer/h264ref - in qemu
     * seems to work on the fpga
 * [ ] how to get a score for SPEC?
@@ -183,44 +229,11 @@ Improvements:
 * [ ] run fio 
 * [ ] RdtBasic store fix
 * [ ] performance counter assertion
-* [ ] Get the benchmarks in our own repo
-* [ ] Modify such that we print our perf-counters as well
-* [ ] Flush ist on flush.i?
-* [ ] Pseudo in order
-    * store handeling
-* [ ] L2 Cache
-    * https://github.com/sifive/block-inclusivecache-sifive
-* [ ] see if large boom fits in fpga
 * [ ] support for local fpgas on firesim roadmap
 * [ ] fased dram model: https://people.eecs.berkeley.edu/~biancolin/papers/fased-fpga19.pdf
 * [ ] firesim for zc706?
-* [ ] sync ram bug report
-* [ ] fix branch mispredict in pk
-* [ ] figure out in order float store
 * [ ] medium & large died during astar
-* [ ] DnB busytable bypass?
 * [ ] CSR marchid and mimpid?
-* [ ] why does RDT take 2 cycles?
-* [ ] bram based rdt
-* [ ] spike ibda?
-    * float loads?
-    * compressed stuff
-* [ ] mark stuff when adding to ist
-
-* [ ] libquantum sc
-* [ ] create timeplan!
-* [ ] start writing methodology!
-
-* [ ] investigate DnB IQ issue width
-* [ ] CRQ DLQ width - erling
-* [ ] DLQ urgency
 * [ ] branch always taken
 * [ ] BIM
-* [ ] misprediction at retire - erling
-* [ ] stats at retire
-* [ ] # syscalls in proxykernel
-* [ ] measure linux time
-* [ ] casino
-* [ ] overhead comparison
-* [ ] ibda for branches?
-* [ ] proxy kerne lvirtual memory
+* [ ] proxy kernel virtual memory

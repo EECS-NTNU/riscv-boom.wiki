@@ -1,5 +1,5 @@
-git clone https://github.com/riscv-boom/fpga-zynq boom-fpga
-cd ~/git/boom-fpga/zc706
+git clone https://github.com/riscv-boom/fpga-zynq fpga-zynq
+cd ~/git/fpga-zynq/zc706
 make fetch-images
 make fetch-riscv-linux
 source ~/Xilinx/Vivado/2018.2/settings64.sh
@@ -20,7 +20,7 @@ make rocket
 # in updated chipyard:
 make verilog SUB_PROJECT=zynq
 
-# in changed boom-fpga:
+# in changed fpga-zynq:
 cd zc706
 source ~/Xilinx/Vivado/2018.2/settings64.sh
 make vivado CONFIG=SliceBoomZynqConfig
@@ -52,12 +52,12 @@ screen /dev/ttyUSB0 115200
 # make vivado:
 # delete zc706/zc706_rocketchip_SliceBoomZynqConfig
 # delete chipyard/sims/verilator/generated-src/zynq.Top.SliceBoomZynqConfig
-cd ~/git/boom-fpga/zc706
+cd ~/git/fpga-zynq/zc706
 source ~/Xilinx/Vivado/2018.2/settings64.sh
 source ~/Xilinx/SDK/2018.2/settings64.sh
 make boot-bin CONFIG=With768MbRam_SmallBoomZynqConfig
 
-cd ~/git/boom-fpga/zc706_MIG
+cd ~/git/fpga-zynq/zc706_MIG
 source ~/Xilinx/Vivado/2018.2/settings64.sh
 source ~/Xilinx/SDK/2018.2/settings64.sh
 make boot-bin CONFIG=With1GbRam_SmallBoomZynqConfig
@@ -76,7 +76,7 @@ ln -s /lib64/ld-linux-x86-64.so.2 /lib64/ld-lsb-x86-64.so.3
 
 #rebuilding fesvr:
 ```
-cd ~/git/boom-fpga/zc706
+cd ~/git/fpga-zynq/zc706
 # configure environment
 source ~/Xilinx/Vivado/2018.2/settings64.sh
 source ~/Xilinx/SDK/2018.2/settings64.sh
@@ -84,7 +84,14 @@ source ~/git/chipyard/env.sh
 # remove build dir
 rm -rf ../common/build
 make fesvr-zynq
-scp ../common/build/ root@192.168.1.5:~/
+scp ../common/build/fesvr-zynq root@192.168.1.5:~/
+# copy pk into arm image
+make ramdisk-open
+cp ../common/build/fesvr-zynq ramdisk/home/root/fesvr-zynq
+make ramdisk-close
+sudo rm -rf ramdisk
+# update image on sd
+scp fpga-images-zc706/uramdisk.image.gz  root@192.168.1.5:/sdcard/
 ```
 
 

@@ -5,7 +5,7 @@ Changes:
 
 # update proxy-kernel:
 ```
-cd ~/git/boom-fpga/zc706
+cd ~/git/fpga-zynq/zc706
 # configure environment
 source ~/Xilinx/Vivado/2018.2/settings64.sh
 source ~/Xilinx/SDK/2018.2/settings64.sh

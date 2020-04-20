@@ -1,13 +1,13 @@
 # generating bitstreams/BOOT.bin
 generates the bitstream (rocketchip_wrapper.bit) and integrates it into the bootloader (BOOT.bin)
-e.g. in boom-fpga/zc706_MIG/zc706_MIG_rocketchip_SmallBoomZynqConfig/deliver_output
+e.g. in fpga-zynq/zc706_MIG/zc706_MIG_rocketchip_SmallBoomZynqConfig/deliver_output
 ### delete old verilog:
 ```
 rm -r ~/git/chipyard/sims/verilator/generated-src/zynq.Top.*
 ```
 ### for 1GB MIG 
 ```
-cd ~/git/boom-fpga/zc706_MIG
+cd ~/git/fpga-zynq/zc706_MIG
 source ~/Xilinx/Vivado/2018.2/settings64.sh
 source ~/Xilinx/SDK/2018.2/settings64.sh
 make boot-bin CONFIG=With1GbRam_SmallBoomZynqConfig
@@ -15,7 +15,7 @@ make boot-bin CONFIG=With1GbRam_SmallBoomZynqConfig
 ### for 768MB ARM
 this requires the arm linux to only use 256MB of RAM (configured in uboot)
 ```
-cd ~/git/boom-fpga/zc706
+cd ~/git/fpga-zynq/zc706
 source ~/Xilinx/Vivado/2018.2/settings64.sh
 source ~/Xilinx/SDK/2018.2/settings64.sh
 make boot-bin CONFIG=With768MbRam_SmallBoomZynqConfig
@@ -44,7 +44,5 @@ scp zc706_MIG_rocketchip_With1GbRam_SliceBoomZynqConfig/deliver_output/rocketchi
 ```
 ```
 #program fpga from arm linux:
-cat rocketchip_wrapper.bit >/dev/xdevcfg
-# if programming was successful this should be 1
-cat /sys/class/xdevcfg/xdevcfg/device/prog_done
+~/flash-bitstream.sh rocketchip_wrapper.bit
 ```
