@@ -14,7 +14,7 @@ export PROMPT_COMMAND='history -a'
 
 ## install vivado
 ```
-# https://blog.lazy-evaluation.net/posts/linux/vivado-2018.3-buster.html
+# https://blog.lazy-evaluation.net/posts/linux/vivado-2018-3-buster.html
 sudo apt install libtinfo5
 ./Xilinx_Vivado_SDK_Web_2018.2_0614_1954_Lin64.bin
 # add to ~/.bashrc
@@ -38,8 +38,8 @@ git checkout DNB-dev
 cd ../..
 cd sims/verilator/
 source ~/git/chipyard/env.sh
-make -j20 CONFIG=DnbBoomConfig
-make -j20 run-fast CONFIG=DnbBoomConfig
+make -j20 CONFIG=SmallBoomConfig
+make -j20 run-fast CONFIG=SmallBoomConfi
 ```
 ## fpga
 ```
@@ -61,11 +61,13 @@ source ~/git/chipyard/env.sh
 # make uboot once to get the tools needed to close the ramdisk
 # needs libssl-dev
 make arm-uboot
-make boot-bin CONFIG=With1GbRam_SmallBoomZynqConfig
+make boot-bin CONFIG=WithL2TLB_WithL2Cache_With1GbRam_SmallBoomZynqConfig
 ```
 ## firemarshal
 ```
+cd ~/git
 git clone https://github.com/firesim/FireMarshal.git
+cd FireMarshal
 sudo apt-get install python3-setuptools
 pip3 install wheel
 pip3 install -r python-requirements.txt
@@ -83,6 +85,7 @@ make ramdisk-open
 # append ssh key to authorized keys
 cat ~/.ssh/id_rsa.pub >> ramdisk/home/root/.ssh/authorized_keys
 make ramdisk-close
+# remove ramdisk mount folder
 sudo rm -rf ramdisk
 # start zynq (ssh root@192.168.1.5 pw:root) and run ./init-sd-ssh.sh on it
 # copy image over

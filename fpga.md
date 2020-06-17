@@ -47,6 +47,8 @@ mount /dev/mmcblk0p1 /sdcard
 ssh root@192.168.1.5
 scp dhrystone.riscv root@192.168.1.5:~/
 
+sudo usermod -a -G tty $USER
+# logout
 screen /dev/ttyUSB0 115200
 # kill screen: ctrl-A \
 # make vivado:
@@ -83,9 +85,9 @@ source ~/Xilinx/SDK/2018.2/settings64.sh
 source ~/git/chipyard/env.sh
 # remove build dir
 rm -rf ../common/build
-make fesvr-zynq
+make -j fesvr-zynq
 scp ../common/build/fesvr-zynq root@192.168.1.5:~/
-# copy pk into arm image
+# copy fevr into arm image
 make ramdisk-open
 cp ../common/build/fesvr-zynq ramdisk/home/root/fesvr-zynq
 make ramdisk-close

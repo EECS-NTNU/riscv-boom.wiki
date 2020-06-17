@@ -177,32 +177,31 @@ Done:
 * [x] figure out in order float store
 * [x] CRQ DLQ width - erling
 * [x] DLQ urgency
-
-TODO:
-* [ ] ibda for branches?
+* [x] ibda for branches?
     * [x] created Dnb config
-* [/] dual issue for a/b queue?
+* [x] dual issue for a/b queue?
     * should be possible by changing the issue unit+dispatch
     * [x] make float work
     * [x] enable dual issue
     * [ ] allow float in b?
     * [ ] shifting iq
-* [ ] Pseudo in order
+* [x] Pseudo in order
     * store handeling
-    * [ ] port from cas
+    * [x] port from cas
+
+TODO:
 * [ ] a/b queue bypass?
 * [ ] investigate scoreboard commit mentioned by LSC instead of ROB
 * [ ] A queue (with the lowest index dispatch port) gets prioritized when passing out grants
     * figure out better mechanism
 * [ ] https://github.com/ccelio/coremarkpro-util-make-riscv
-    * probably can wait until others want to benchmark
 * [ ] Flush ist on flush.i?
 * [ ] fix branch mispredict in pk
 * [ ] bram based rdt
 * [ ] mark stuff when adding to ist
 * [ ] investigate DnB IQ issue width
 * [ ] misprediction at retire - erling
-* [ ] stats at retire
+* [ ] stats at retire - erling
 * [ ] how do trace based simulators handle branch resolution/prediction?
 * [ ] use striped version (print, assert, dontTouch) for size statistics
 * [ ] unified small
@@ -213,6 +212,25 @@ TODO:
 * [ ] check frontend cycles stuff
 * [ ] ibda for branches
 * [ ] investigate freelist size
+* [ ] linux perf
+* vacants for slice?
+* rob priority slice 
+* test ino boom in block mode?
+* stall on use in order
+* rdt size
+* free list size
+* where is issue for slice
+* f7 vs f8 mux
+* sram queue
+
+* binary matrix spike
+
+* number of read & write ports
+* cost of using pc
+* no valid for probabilistic
+* stuff used for hash
+* complications of synchronous ist/rdt
+
 
 Nope:
 * [ ] reduce fetch queue? Use rocket frontend?
@@ -222,6 +240,7 @@ Nope:
     * probably 1.5GB due to interleaving
 * [ ] handle stalls ist mem
 * [ ] get things top work on pynq?
+    * probably can wait until others want to benchmark
 * [ ] segmentation fault on hmmer/h264ref - in qemu
     * seems to work on the fpga
 * [ ] how to get a score for SPEC?
