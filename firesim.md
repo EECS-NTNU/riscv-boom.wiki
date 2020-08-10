@@ -49,11 +49,16 @@ export XILINXD_LICENSE_FILE=2100@lisens.idi.ntnu.no
 source /opt/convey/pdk2/latest/settings.sh
 source /opt/Xilinx/Vivado/2014.4/settings64.sh
 export CNY_PERSONALITY_PATH=~/cae_vadd64/personalities/
-cd ~/cae_vadd64/app/
-make
-./run
+source scl_source enable devtoolset-8
 cd ~/cae_vadd64/phys/
+make clean
 make pers
+ls -latr ../personalities/
+cat ../personalities/customdb
+# echo "65008.1.1.4.0,wolverine_chip_dram2" >>  ../personalities/customdb
+cd ~/cae_vadd64/app/
+make fesvr-wolverine
+./fesvr-wolverine ibda.elf
 # change name in ~/cae_vadd64/personalities/customdb to vadd
 cd ~/cae_vadd64/app/
 ./app
@@ -137,4 +142,20 @@ sudo gdb --args /opt/convey/utils/wxcsr /dev/wxpfwc0 wr ae0 0x2 0xDEADBEEF
 
 # change device permissions to not require sudo
 sudo chmod 777 /dev/wxpfwc0
+sudo chmod 777 /dev/wxpfwa0
+sudo chmod 777 /dev/wxpfwb0
+sudo chmod 777 /dev/wxpfwd0
 
+cd ~/git/chipyard-dev/sims/verilator/
+source ../../env.sh
+make verilog SUB_PROJECT=wolverine CONFIG=RocketWolverineConfig
+
+sudo ifconfig enx00e04c534458 192.168.1.1 netmask 255.255.255.0 up
+ssh root@192.168.1.5
+
+export XILINXD_LICENSE_FILE=2100@lisens.idi.ntnu.no
+source /opt/convey/pdk2/latest/settings.sh
+source /opt/Xilinx/Vivado/2014.4/settings64.sh
+export CNY_PERSONALITY_PATH=~/cae_vadd64/personalities/
+cd ~/cae_vadd64/app/
+./fesvr-wolverine +blkdev=./spec2006.img spec2006-bin
