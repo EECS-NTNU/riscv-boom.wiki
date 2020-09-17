@@ -159,3 +159,32 @@ source /opt/Xilinx/Vivado/2014.4/settings64.sh
 export CNY_PERSONALITY_PATH=~/cae_vadd64/personalities/
 cd ~/cae_vadd64/app/
 ./fesvr-wolverine +blkdev=./spec2006.img spec2006-bin
+
+cd ~/git/firesim/sim/
+source ../env.sh
+make run-verilator-debug SIM_BINARY=~/Downloads/ibda.elf TARGET_CONFIG=FireSimNoDmaSystemConfig
+
+
+make TARGET_CONFIG=FireSimNoDmaSystemConfig PLATFORM_CONFIG=WolverineConfig verilog
+
+# TODO: deal with AbstractClockGate
+
+# firesim on lobo
+ssh davidcme@lobo.idi.ntnu.no
+
+export XILINXD_LICENSE_FILE=2100@lisens.idi.ntnu.no
+source /opt/convey/pdk2/latest/settings.sh
+source /opt/Xilinx/Vivado/2014.4/settings64.sh
+source scl_source enable devtoolset-8
+source scl_source enable sclo-git25
+source scl_source enable rh-python36
+cd ~/git/firesim/sim/
+source ../env.sh
+make run-verilator-debug  SIM_BINARY=~/cae_vadd64/app/ibda.elf
+
+
+
+make TARGET_CONFIG=FireSimNoDmaSystemConfig PLATFORM_CONFIG=WolverineConfig PLATFORM=convey replace-rtl
+
+export CNY_PERSONALITY_PATH=/home/davidcme/git/firesim/sim/generated-src/convey/FireSim-FireSimNoDmaSystemConfig-WolverineConfig/convey/personalities/
+/home/davidcme/git/firesim/sim/output/convey/FireSim-FireSimNoDmaSystemConfig-WolverineConfig/FireSim-convey ~/cae_vadd64/app/ibda.elf

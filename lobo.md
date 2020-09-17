@@ -84,3 +84,52 @@ See `man 1 wxcontrol` for more detailed information
 # tried to enable 
 bash-4.1$ sudo /opt/convey/bin/wxcontrol wxpfwc0 -e
 Connection to lobo.idi.ntnu.no closed.
+
+# git update
+sudo yum install centos-release-scl-rh
+sudo yum install sclo-git25
+# to activate:
+# in current shell
+source scl_source enable sclo-git25
+
+# install firesim
+source scl_source enable devtoolset-8
+source scl_source enable sclo-git25
+source scl_source enable rh-python36
+
+
+sudo yum groupinstall -y "Development tools"
+sudo yum install epel-release
+sudo yum install dtc
+sudo yum install python27
+
+#bison
+sudo yum install rpm-build
+curl -O http://vault.centos.org/7.0.1406/os/Source/SPackages/bison-2.7-4.el7.src.rpm
+rpmbuild --rebuild ./bison-2.7-4.el7.src.rpm
+sudo yum install ./rpmbuild/RPMS/x86_64/bison-2.7-4.el6.x86_64.rpm
+rm -rf rpmbuild
+
+# qemu needs newer glib => skip?
+
+#realpath
+cd /usr/local/src/
+wget http://ftp.tu-chemnitz.de/pub/linux/dag/redhat/el6/en/x86_64/rpmforge/RPMS/realpath-1.17-1.el6.rf.x86_64.rpm
+rpm -Uvh realpath-1.17-1.el6.rf.x86_64.rpm
+
+# update glibc to 2.17 (need aligned_alloc)
+https://gist.github.com/harv/f86690fcad94f655906ee9e37c85b174
+
+#update jdk (needed for sbt)
+#sudo yum install java-1.8.0-openjdk
+# still too old!
+curl -O https://download.java.net/openjdk/jdk11/ri/openjdk-11+28_linux-x64_bin.tar.gz
+tar zxvf openjdk-11+28_linux-x64_bin.tar.gz
+sudo mv jdk-11/ /usr/lib/jvm/
+/usr/lib/jvm/jdk-11/bin/java -version
+sudo sh -c 'for bin in /usr/lib/jvm/jdk-11/bin/*; do update-alternatives --install /usr/bin/$(basename $bin) $(basename $bin) $bin 100; done'
+sudo sh -c 'for bin in /usr/lib/jvm/jdk-11/bin/*; do update-alternatives --set $(basename $bin) $bin; done'
+sudo update-alternatives --config java
+java --version
+
+# make dromajo compile by adding -D__STDC_FORMAT_MACROS to CXXFLAGS in /home/davidcme/git/firesim/target-design/chipyard/tools/dromajo/dromajo-src/src/Makefile
