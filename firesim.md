@@ -186,5 +186,32 @@ make run-verilator-debug  SIM_BINARY=~/cae_vadd64/app/ibda.elf
 
 make TARGET_CONFIG=FireSimNoDmaSystemConfig PLATFORM_CONFIG=WolverineConfig PLATFORM=convey replace-rtl
 
+make TARGET_CONFIG=FireSimNoDmaSystemConfig PLATFORM_CONFIG=WolverineConfig PLATFORM=convey SIM_BINARY=~/Downloads/ibda.elf run-verilator-debug
+
 export CNY_PERSONALITY_PATH=/home/davidcme/git/firesim/sim/generated-src/convey/FireSim-FireSimNoDmaSystemConfig-WolverineConfig/convey/personalities/
 /home/davidcme/git/firesim/sim/output/convey/FireSim-FireSimNoDmaSystemConfig-WolverineConfig/FireSim-convey ~/cae_vadd64/app/ibda.elf
+
+
+
+/home/davidcme/git/firesim/sim/output/convey/FireSim-FireSimNoDmaSystemConfig-WolverineConfig/FireSim-convey +permissive  +waveform=ibda.vpd +fesvr-step-size=128 +mm_relaxFunctionalModel_0=0 +mm_writeMaxReqs_0=10 +mm_readMaxReqs_0=10 +mm_writeLatency_0=30 +mm_readLatency_0=30 +shmemportname0=0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +macaddr0=00:00:00:00:00:02 +niclog0=niclog0 +linklatency0=6405 +netbw0=100 +netburst0=8 +nic-loopback0 +tracefile=TRACEFILE +blkdev-in-mem0=128 +blkdev-log0=blkdev-log0 +autocounter-readrate=1000 +autocounter-filename=AUTOCOUNTERFILE +dramsim +max-cycles=100000000  +permissive-off ~/cae_vadd64/app/ibda.elf
+
+/home/davidcme/git/firesim/sim/output/convey/FireSim-FireSimNoDmaSystemConfig-WolverineConfig/FireSim-convey +permissive +fesvr-step-size=128 +mm_relaxFunctionalModel_0=0 +mm_writeMaxReqs_0=10 +mm_readMaxReqs_0=10 +mm_writeLatency_0=30 +mm_readLatency_0=30  +permissive-off ~/cae_vadd64/app/ibda.elf
+
+cd ~/git/firesim/sim
+git pull origin zynq-support-redux
+cd target-rtl/chipyard/
+git pull origin convey-firesim
+cd ~/git/firesim/sim
+
+make TARGET_CONFIG=FireSimNoDmaSystemConfig PLATFORM_CONFIG=WithSynthAsserts_WolverineConfig PLATFORM=convey fpga convey-app
+export CNY_PERSONALITY_PATH=/home/davidcme/git/firesim/sim/generated-src/convey/FireSim-FireSimNoDmaSystemConfig-WithSynthAsserts_WolverineConfig/convey/personalities/
+/home/davidcme/git/firesim/sim/output/convey/FireSim-FireSimNoDmaSystemConfig-WithSynthAsserts_WolverineConfig/FireSim-convey +permissive +fesvr-step-size=128 +mm_relaxFunctionalModel_0=0 +mm_writeMaxReqs_0=10 +mm_readMaxReqs_0=10 +mm_writeLatency_0=30 +mm_readLatency_0=30  +permissive-off ~/cae_vadd64/app/ibda.elf
+
+/home/davidcme/git/firesim/sim/output/convey/FireSim-FireSimNoDmaSystemConfig-WithSynthAsserts_WolverineConfig/FireSim-convey +permissive +fesvr-step-size=5000 +mm_relaxFunctionalModel_0=0 +mm_writeMaxReqs_0=10 +mm_readMaxReqs_0=10 +mm_writeLatency_0=30 +mm_readLatency_0=30 +blkdev0=~/cae_vadd64/app/spec2006.img +permissive-off ~/cae_vadd64/app/spec2006-bin
+
+
+#mega boom
+make TARGET_CONFIG=FireSimNoDmaMegaBoomConfig PLATFORM_CONFIG=WolverineConfig PLATFORM=convey fpga convey-app
+export CNY_PERSONALITY_PATH=/home/davidcme/git/firesim/sim/generated-src/convey/FireSim-FireSimNoDmaMegaBoomConfig-WolverineConfig/convey/personalities/
+/home/davidcme/git/firesim/sim/output/convey/FireSim-FireSimNoDmaMegaBoomConfig-WolverineConfig/FireSim-convey +permissive +fesvr-step-size=5000 +mm_relaxFunctionalModel_0=0 +mm_writeMaxReqs_0=10 +mm_readMaxReqs_0=10 +mm_writeLatency_0=30 +mm_readLatency_0=30 +blkdev0=~/cae_vadd64/app/spec2006.img +permissive-off ~/cae_vadd64/app/spec2006-bin
+ 
